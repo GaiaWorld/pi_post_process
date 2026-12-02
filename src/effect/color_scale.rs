@@ -26,10 +26,12 @@ impl Default for ColorScale {
 }
 
 impl ColorScale {
-    pub fn is_enabled(
-        &self
-    ) -> bool {
-        self.shadow_in != 0 || self.shadow_out != 0 || self.mid != 1.0 || self.highlight_in != 255 || self.highlight_out != 255
+    pub fn is_enabled(&self) -> bool {
+        self.shadow_in != 0
+            || self.shadow_out != 0
+            || self.mid != 1.0
+            || self.highlight_in != 255
+            || self.highlight_out != 255
     }
     /// F32x6
     pub fn collect(item: Option<&Self>, list: &mut Vec<f32>) {

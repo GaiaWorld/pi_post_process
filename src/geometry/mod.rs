@@ -5,10 +5,7 @@
 // pub mod vertex_buffer_layout;
 
 pub const IDENTITY_MATRIX: [f32; 16] = [
-    1., 0., 0., 0.,
-    0., 1., 0., 0.,
-    0., 0., 1., 0.,
-    0., 0., 0., 1.
+    1., 0., 0., 0., 0., 1., 0., 0., 0., 0., 1., 0., 0., 0., 0., 1.,
 ];
 
 // pub struct Geometry {

@@ -1,6 +1,12 @@
 [package]
+documentation = "https://docs.rs/pi_postprocess"
+keywords = ["pi_postprocess", "rust"]
+rust-version = "1.75"
+repository = "https://github.com/GaiaWorld/pi_post_process.git"
+license = "MIT"
+description = "pi_postprocess crate"
 name = "pi_postprocess"
-version = "0.3.2"
+version = "0.3.10"
 authors = ["bp0002 <bp950722@outlook.com>"]
 edition = "2021"
 
@@ -13,7 +19,7 @@ derive_deref            = "1.1"
 log                     = "0.4"
 smallvec                = { version = "1.8", features = ["serde"] }
 bytemuck                = { version = "1.4", features = ["derive"] }
-naga                    = { version = "25.0.*" }
+naga                    = { version = "25.0.*", features = ["wgsl-in"] }
 wgpu                    = { version = "0.3", registry = "yn", package = "pi_wgpu" }
 
 crossbeam               = "0.8"
@@ -36,8 +42,8 @@ pi_key_alloter          = "0.6"
 
 [dev-dependencies]
 # winit                   = { version = "0.27", registry = "yn" }
-# pi_winit                = { version = "0.28", registry = "yn", package = "winit" }
-wgpu                    = { version = "0.3", registry = "yn", package = "pi_wgpu"}
+pi_winit                = { version = "0.28", registry = "yn", package = "winit" }
+wgpu                    = { version = "0.4", registry = "yn", package = "pi_wgpu"}
 wgpu1                   = { version = "25.0.*", features = ["glsl"],  package = "wgpu" }
 image                   = "0.25"
 env_logger              = "0.9"
@@ -58,6 +64,7 @@ pi_null                 = "0.1"
 [patch.yn]
 pi_hal = { path = "../pi_hal" }
 pi_wgpu = {path = "../pi_wgpu"}
+pi_world = {path = "../pi_world"}
 # pi_egl = {path = "../pi_egl"}
 # winit = { path = "../winit"}
 # pi_render = { path = "../winit" }

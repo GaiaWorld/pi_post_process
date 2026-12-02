@@ -2,7 +2,6 @@ use std::sync::Arc;
 
 use crate::prelude::{ImageEffectUniformBuffer, SingleImageEffectResource};
 
-
 /// 散景模糊
 #[derive(Clone, Copy, Debug)]
 pub struct BlurBokeh {
@@ -22,9 +21,7 @@ pub struct BlurBokeh {
 }
 
 impl BlurBokeh {
-    pub fn is_enabled(
-        &self
-    ) -> bool {
+    pub fn is_enabled(&self) -> bool {
         self.radius > 0. && self.iteration > 0
     }
 }
@@ -35,16 +32,21 @@ pub struct BlurBokehRenderer {
 }
 impl BlurBokehRenderer {
     pub fn new(param: &BlurBokeh, resource: &SingleImageEffectResource) -> Self {
-        Self { param: param.clone(), uniform: resource.uniform_buffer() }
+        Self {
+            param: param.clone(),
+            uniform: resource.uniform_buffer(),
+        }
     }
 }
 
 impl super::TEffectForBuffer for BlurBokehRenderer {
-    fn buffer(&self, 
+    fn buffer(
+        &self,
         _: u64,
         geo_matrix: &[f32],
         tex_matrix: (f32, f32, f32, f32),
-        alpha: f32, depth: f32,
+        alpha: f32,
+        depth: f32,
         _device: &pi_render::rhi::device::RenderDevice,
         queue: &pi_render::rhi::RenderQueue,
         _: (u32, u32),
@@ -52,15 +54,13 @@ impl super::TEffectForBuffer for BlurBokehRenderer {
         src_premultiplied: bool,
         dst_premultiply: bool,
     ) -> &pi_render::rhi::buffer::Buffer {
-        let mut temp = vec![
-
-        ];
-        geo_matrix.iter().for_each(|v| { temp.push(*v) });
+        let mut temp = vec![];
+        geo_matrix.iter().for_each(|v| temp.push(*v));
         temp.push(tex_matrix.0);
         temp.push(tex_matrix.1);
         temp.push(tex_matrix.2);
         temp.push(tex_matrix.3);
-        
+
         temp.push(self.param.center_x);
         temp.push(self.param.center_y);
         temp.push(self.param.radius as f32 / dst_size.0 as f32);
@@ -71,8 +71,16 @@ impl super::TEffectForBuffer for BlurBokehRenderer {
         temp.push(depth);
         temp.push(alpha);
 
-        if src_premultiplied { temp.push(1.); } else { temp.push(0.); }
-        if dst_premultiply { temp.push(1.); } else { temp.push(0.); }
+        if src_premultiplied {
+            temp.push(1.);
+        } else {
+            temp.push(0.);
+        }
+        if dst_premultiply {
+            temp.push(1.);
+        } else {
+            temp.push(0.);
+        }
         temp.push(0.);
         temp.push(0.);
 
@@ -83,6 +91,13 @@ impl super::TEffectForBuffer for BlurBokehRenderer {
 
 impl Default for BlurBokeh {
     fn default() -> Self {
-        Self { radius: 1., iteration: 8, center_x: 0., center_y: 0., start: 0.25, fade: 0.25 }
+        Self {
+            radius: 1.,
+            iteration: 8,
+            center_x: 0.,
+            center_y: 0.,
+            start: 0.25,
+            fade: 0.25,
+        }
     }
 }

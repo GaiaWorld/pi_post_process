@@ -23,15 +23,13 @@ impl Default for Vignette {
             scale: 0.,
             r: 255,
             g: 255,
-            b: 255
+            b: 255,
         }
     }
 }
 
 impl Vignette {
-    pub fn is_enabled(
-        &self
-    ) -> bool {
+    pub fn is_enabled(&self) -> bool {
         self.begin < 1.5
     }
     /// F32x7

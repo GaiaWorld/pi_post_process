@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use crate::prelude::{PostprocessTexture, ImageEffectUniformBuffer, SingleImageEffectResource};
+use crate::prelude::{ImageEffectUniformBuffer, PostprocessTexture, SingleImageEffectResource};
 
 #[derive(Clone, Copy, Debug)]
 pub enum EMaskMode {
@@ -34,16 +34,20 @@ pub struct ImageMaskRenderer {
 }
 impl ImageMaskRenderer {
     pub fn new(param: &ImageMask, resources: &SingleImageEffectResource) -> Self {
-        Self { param: param.clone(), uniform: resources.uniform_buffer() }
+        Self {
+            param: param.clone(),
+            uniform: resources.uniform_buffer(),
+        }
     }
 }
 impl super::TEffectForBuffer for ImageMaskRenderer {
     fn buffer(
-        &self, 
+        &self,
         _: u64,
         geo_matrix: &[f32],
         tex_matrix: (f32, f32, f32, f32),
-        alpha: f32, depth: f32,
+        alpha: f32,
+        depth: f32,
         _device: &pi_render::rhi::device::RenderDevice,
         queue: &pi_render::rhi::RenderQueue,
         _: (u32, u32),
@@ -52,7 +56,7 @@ impl super::TEffectForBuffer for ImageMaskRenderer {
         dst_premultiply: bool,
     ) -> &pi_render::rhi::buffer::Buffer {
         let mut temp = vec![];
-        geo_matrix.iter().for_each(|v| { temp.push(*v) });
+        geo_matrix.iter().for_each(|v| temp.push(*v));
         temp.push(tex_matrix.0);
         temp.push(tex_matrix.1);
         temp.push(tex_matrix.2);
@@ -71,9 +75,17 @@ impl super::TEffectForBuffer for ImageMaskRenderer {
         }
         temp.push(depth);
         temp.push(alpha);
-        
-        if src_premultiplied { temp.push(1.); } else { temp.push(0.); }
-        if dst_premultiply { temp.push(1.); } else { temp.push(0.); }
+
+        if src_premultiplied {
+            temp.push(1.);
+        } else {
+            temp.push(0.);
+        }
+        if dst_premultiply {
+            temp.push(1.);
+        } else {
+            temp.push(0.);
+        }
         temp.push(0.);
         temp.push(0.);
 

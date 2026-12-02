@@ -2,8 +2,10 @@ use std::sync::Arc;
 
 use crate::prelude::ImageEffectUniformBuffer;
 
-use super::{color_filter::ColorFilter, color_balance::ColorBalance, color_scale::ColorScale, hsb::HSB, vignette::Vignette};
-
+use super::{
+    color_balance::ColorBalance, color_filter::ColorFilter, color_scale::ColorScale, hsb::HSB,
+    vignette::Vignette,
+};
 
 pub struct ColorEffectRenderer {
     pub(crate) hsb: Option<HSB>,
@@ -15,11 +17,13 @@ pub struct ColorEffectRenderer {
 }
 
 impl super::TEffectForBuffer for ColorEffectRenderer {
-    fn buffer(&self, 
+    fn buffer(
+        &self,
         _: u64,
         geo_matrix: &[f32],
         tex_matrix: (f32, f32, f32, f32),
-        alpha: f32, depth: f32,
+        alpha: f32,
+        depth: f32,
         _device: &pi_render::rhi::device::RenderDevice,
         queue: &pi_render::rhi::RenderQueue,
         _: (u32, u32),
@@ -27,10 +31,8 @@ impl super::TEffectForBuffer for ColorEffectRenderer {
         src_premultiplied: bool,
         dst_premultiply: bool,
     ) -> &pi_render::rhi::buffer::Buffer {
-        let mut temp = vec![
-
-        ];
-        geo_matrix.iter().for_each(|v| { temp.push(*v) });
+        let mut temp = vec![];
+        geo_matrix.iter().for_each(|v| temp.push(*v));
         temp.push(tex_matrix.0);
         temp.push(tex_matrix.1);
         temp.push(tex_matrix.2);
@@ -44,9 +46,17 @@ impl super::TEffectForBuffer for ColorEffectRenderer {
 
         temp.push(depth);
         temp.push(alpha);
-        if src_premultiplied { temp.push(1.); } else { temp.push(0.); }
+        if src_premultiplied {
+            temp.push(1.);
+        } else {
+            temp.push(0.);
+        }
 
-        if dst_premultiply { temp.push(1.); } else { temp.push(0.); }
+        if dst_premultiply {
+            temp.push(1.);
+        } else {
+            temp.push(0.);
+        }
         temp.push(0.);
         temp.push(0.);
         temp.push(0.);
@@ -55,4 +65,3 @@ impl super::TEffectForBuffer for ColorEffectRenderer {
         self.uniform.buffer()
     }
 }
-

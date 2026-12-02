@@ -1,12 +1,13 @@
-
 use std::sync::Arc;
 
 use pi_wy_rng::WyRng;
 use rand::{Rng, SeedableRng};
 
-use crate::prelude::{ImageEffectUniformBuffer, SingleImageEffectResource, ImageEffectInstanceBufferOffset};
+use crate::prelude::{
+    ImageEffectInstanceBufferOffset, ImageEffectUniformBuffer, SingleImageEffectResource,
+};
 
-use super::{CopyIntensityRenderer, CopyIntensity};
+use super::{CopyIntensity, CopyIntensityRenderer};
 
 #[derive(Clone, Debug)]
 /// 水平故障纹
@@ -35,30 +36,33 @@ pub struct HorizonGlitch {
 }
 
 impl HorizonGlitch {
-    pub fn is_enabled(
-        &self
-    ) -> bool {
-        (self.max_size > 0. || self.min_size > 0.) && (self.max_count > 0 || self.min_count > 0) && self.lifetime > 0 && self.probability > 0. && self.strength > 0.
+    pub fn is_enabled(&self) -> bool {
+        (self.max_size > 0. || self.min_size > 0.)
+            && (self.max_count > 0 || self.min_count > 0)
+            && self.lifetime > 0
+            && self.probability > 0.
+            && self.strength > 0.
     }
 
     pub fn update(&mut self, delta_time: u64) {
-
         if self.life > self.lifetime {
             self.life = 0;
         }
 
         if self.life == 0 {
             self.items.clear();
-            
+
             let mut rng = WyRng::seed_from_u64(1000);
 
             let scale = if self.is_up { -1.0 } else { 1.0 };
-            
-            let count = (self.max_count - self.min_count) as f32 * f32::max(0., self.probability - rng.gen_range(0.0..1.0f32) );
+
+            let count = (self.max_count - self.min_count) as f32
+                * f32::max(0., self.probability - rng.gen_range(0.0..1.0f32));
             let count = self.min_count as usize + count as usize;
             for _ in 0..count {
                 let value = rng.gen_range(0.0..1.0f32) - scale;
-                let size = self.min_size + (self.max_size - self.min_size) * rng.gen_range(0.0..1.0f32);
+                let size =
+                    self.min_size + (self.max_size - self.min_size) * rng.gen_range(0.0..1.0f32);
                 self.items.push((value, size));
             }
         }
@@ -81,14 +85,26 @@ impl HorizonGlitch {
             result.push((temp.0 + v_distance, temp.1));
             // println!("{}", temp.0 + v_distance);
         }
-            
+
         result
     }
 }
 
 impl Default for HorizonGlitch {
     fn default() -> Self {
-        Self { max_size: 0.1, min_size: 0.05, max_count: 6, min_count: 2, lifetime: 5000, probability: 0.5, strength: 0.05, fade: 0.05, life: 0, items: Vec::new(), is_up: true }
+        Self {
+            max_size: 0.1,
+            min_size: 0.05,
+            max_count: 6,
+            min_count: 2,
+            lifetime: 5000,
+            probability: 0.5,
+            strength: 0.05,
+            fade: 0.05,
+            life: 0,
+            items: Vec::new(),
+            is_up: true,
+        }
     }
 }
 pub struct HorizonGlitchRenderer {
@@ -112,11 +128,13 @@ impl HorizonGlitchRenderer {
     }
 }
 impl super::TEffectForBuffer for HorizonGlitchRenderer {
-    fn buffer(&self, 
+    fn buffer(
+        &self,
         _: u64,
         geo_matrix: &[f32],
         tex_matrix: (f32, f32, f32, f32),
-        alpha: f32, depth: f32,
+        alpha: f32,
+        depth: f32,
         _device: &pi_render::rhi::device::RenderDevice,
         queue: &pi_render::rhi::RenderQueue,
         _: (u32, u32),
@@ -124,10 +142,8 @@ impl super::TEffectForBuffer for HorizonGlitchRenderer {
         src_premultiplied: bool,
         dst_premultiply: bool,
     ) -> &pi_render::rhi::buffer::Buffer {
-        let mut temp = vec![
-
-        ];
-        geo_matrix.iter().for_each(|v| { temp.push(*v) });
+        let mut temp = vec![];
+        geo_matrix.iter().for_each(|v| temp.push(*v));
         temp.push(tex_matrix.0);
         temp.push(tex_matrix.1);
         temp.push(tex_matrix.2);
@@ -138,8 +154,16 @@ impl super::TEffectForBuffer for HorizonGlitchRenderer {
         temp.push(depth);
         temp.push(alpha);
 
-        if src_premultiplied { temp.push(1.); } else { temp.push(0.); }
-        if dst_premultiply { temp.push(1.); } else { temp.push(0.); }
+        if src_premultiplied {
+            temp.push(1.);
+        } else {
+            temp.push(0.);
+        }
+        if dst_premultiply {
+            temp.push(1.);
+        } else {
+            temp.push(0.);
+        }
         temp.push(0.);
         temp.push(0.);
 

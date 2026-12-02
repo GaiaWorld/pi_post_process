@@ -1,0 +1,919 @@
+{
+  "schemaVersion": 1,
+  "projectRoot": "E:\\Rust\\PI_PI\\pi_postprocess",
+  "scope": "all",
+  "clippyFixes": [],
+  "fixed": [],
+  "before": {
+    "schemaVersion": 1,
+    "projectRoot": "E:\\Rust\\PI_PI\\pi_postprocess",
+    "cargoVersion": "cargo 1.87.0-nightly (2622e844b 2025-02-28)",
+    "isGit": true,
+    "workspace": {
+      "isWorkspace": false,
+      "members": [
+        "path+file:///E:/Rust/PI_PI/pi_postprocess"
+      ]
+    },
+    "dims": [
+      "L0",
+      "L1",
+      "L2"
+    ],
+    "summary": {
+      "total": 35,
+      "pass": 19,
+      "fail": 16,
+      "skip": 0
+    },
+    "checks": [
+      {
+        "id": "m-license",
+        "dim": "L0",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "license=MIT"
+      },
+      {
+        "id": "m-description",
+        "dim": "L0",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "description 已声明"
+      },
+      {
+        "id": "m-version",
+        "dim": "L0",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "version=0.3.1"
+      },
+      {
+        "id": "m-edition",
+        "dim": "L0",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "edition=2021"
+      },
+      {
+        "id": "m-repository",
+        "dim": "L0",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "repository=https://github.com/GaiaWorld/pi_post_process.git"
+      },
+      {
+        "id": "f-structure",
+        "dim": "L0",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "lib 入口存在"
+      },
+      {
+        "id": "m-rust-version",
+        "dim": "L1",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "rust-version=1.75"
+      },
+      {
+        "id": "m-features",
+        "dim": "L1",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "无 optional 依赖"
+      },
+      {
+        "id": "m-keywords",
+        "dim": "L1",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "keywords=pi_postprocess, rust"
+      },
+      {
+        "id": "m-categories",
+        "dim": "L2",
+        "category": "manifest",
+        "status": "fail",
+        "detail": "缺少 categories（crates.io 预定义分类，需到 crates.io/category_slugs 挑选）",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "m-documentation",
+        "dim": "L1",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "documentation=https://docs.rs/pi_postprocess"
+      },
+      {
+        "id": "m-readme-field",
+        "dim": "L1",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "readme=README.md"
+      },
+      {
+        "id": "g-gitignore",
+        "dim": "L0",
+        "category": "git",
+        "status": "pass",
+        "detail": ".gitignore 已忽略 /target"
+      },
+      {
+        "id": "f-tests",
+        "dim": "L1",
+        "category": "filesystem",
+        "status": "pass",
+        "detail": "tests/ 目录存在"
+      },
+      {
+        "id": "f-docs",
+        "dim": "L1",
+        "category": "filesystem",
+        "status": "pass",
+        "detail": "crate 根文档 //! 存在"
+      },
+      {
+        "id": "r-readme",
+        "dim": "L1",
+        "category": "filesystem",
+        "status": "pass",
+        "detail": "README.md 存在且有内容"
+      },
+      {
+        "id": "f-changelog",
+        "dim": "L2",
+        "category": "filesystem",
+        "status": "fail",
+        "detail": "缺少 CHANGELOG.md",
+        "fix": {
+          "stage": "auto",
+          "action": "create-file",
+          "params": {
+            "file": "CHANGELOG.md"
+          }
+        }
+      },
+      {
+        "id": "f-toolchain",
+        "dim": "L2",
+        "category": "filesystem",
+        "status": "fail",
+        "detail": "缺少 rust-toolchain.toml（⚠️ 创建后将强制所有协作者使用指定 toolchain，需团队确认后手动添加）",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "r-license-file",
+        "dim": "L0",
+        "category": "filesystem",
+        "status": "pass",
+        "detail": "LICENSE 文件存在"
+      },
+      {
+        "id": "m-lock",
+        "dim": "L1",
+        "category": "git",
+        "status": "pass",
+        "detail": "纯 lib：Cargo.lock 未提交（符合惯例）"
+      },
+      {
+        "id": "m-profile",
+        "dim": "L2",
+        "category": "manifest",
+        "status": "fail",
+        "detail": "[profile.release] 缺少 lto、strip（体积/性能优化）",
+        "fix": {
+          "stage": "confirm",
+          "action": "manifest-patch",
+          "params": {
+            "field": "profile.release"
+          }
+        }
+      },
+      {
+        "id": "m-missing-docs",
+        "dim": "L1",
+        "category": "filesystem",
+        "status": "fail",
+        "detail": "源码未声明 missing_docs lint（公共 API 无文档保障；应加 #![warn(missing_docs)]）",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "r-registry",
+        "dim": "L1",
+        "category": "filesystem",
+        "status": "pass",
+        "detail": "publish 默认 crates.io，无私有 registry 需求"
+      },
+      {
+        "id": "c-fmt",
+        "dim": "L1",
+        "category": "command",
+        "status": "pass",
+        "detail": "cargo fmt --check 通过"
+      },
+      {
+        "id": "c-clippy",
+        "dim": "L1",
+        "category": "command",
+        "status": "fail",
+        "detail": "cargo clippy 有告警：warning: Patch `render_compile v0.3.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_compile)` was not used in the crate graph.\nCheck that the patched package version and available features are compatible\nwith the dependency requirements. If the patch has a different version from\nwhat is locked in the Cargo.lock file, run `cargo update` to use the new\nversion. This may also occur with an optional dependency that is not enabled.\n    Checking log v0.4.27\n    Checking bitflags v2.9.1\n   Compiling winapi v0.3.9\n   Compiling rustversion v1.0.21\n   Compiling heck v0.5.0\n   Compiling naga v25.0.1\n    Checking raw-window-handle v0.6.2\n    Checking hexf-parse v0.2.1\n    Checking unicode-ident v1.0.18\n    Checking nalgebra v0.32.6\n   Compiling windows_x86_64_msvc v0.53.0\n    Checking web-sys v0.3.77\n    Checking windows-result v0.2.0\n    Checking av1-grain v0.2.4\n    Checking pi_cache v0.4.3\n    Checking raw-cpuid v11.5.0\n    Checking spirv v0.3.0+sdk-1.3.268.0\n    Checking pathfinder_geometry v0.5.1\n    Checking pi_glow v0.13.2 (registry `yn`)\n    Checking pi_bon v0.3.1\n    Checking allsorts v0.14.2\n    Checking windows-strings v0.1.0\n    Checking rav1e v0.7.1\n   Compiling windows-implement v0.58.0\n    Checking windows-targets v0.53.0\n   Compiling windows-interface v0.58.0\n    Checking libloading v0.8.8\n    Checking pi_atom v0.6.1\n   Compiling glutin_wgl_sys v0.6.1\n   Compiling ash v0.38.0+1.3.281\n   Compiling khronos-egl v6.0.0\n    Checking regex-automata v0.4.9\n    Checking console_log v1.0.0\n    Checking gpu-alloc-types v0.3.0\n   Compiling strum_macros v0.26.4\n    Checking gpu-descriptor-types v0.2.0\n   Compiling wgpu-hal v25.0.2\n    Checking presser v0.3.1\n   Compiling indexmap v2.9.0\n    Checking windows-core v0.58.0\n    Checking gpu-descriptor v0.3.2\n    Checking pi_arr v0.30.0\n    Checking event-listener v5.4.0\n    Checking quanta v0.12.6\n    Checking pi_egl v0.2.2 (registry `yn`)\n   Compiling serde_json v1.0.140\n    Checking pi-async-rt v0.2.5\n    Checking gpu-alloc v0.6.0\n   Compiling into-attr-derive v0.2.1\n    Checking windows v0.58.0\n   Compiling pest_derive v2.8.0\n    Checking windows_x86_64_msvc v0.48.5\n    Checking dot-generator v0.2.0\n    Checking into-attr v0.1.1\n    Checking pi_graph v0.2.1\n   Compiling render_derive v0.2.4 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_derive)\n   Compiling render_crevice_derive v0.1.0 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_crevice\\render_crevice_derive)\n    Checking wgpu-types v25.0.0\n    Checking pest v2.8.0\n   Compiling find-crate v0.6.3\n    Checking pi_assets v0.15.2\n    Checking regex v1.11.1\n    Checking ordered-float v4.6.0\n    Checking range-alloc v0.1.4\n    Checking ryu v1.0.20\n    Checking glow v0.16.0\n    Checking itoa v1.0.15\n    Checking renderdoc-sys v1.1.0\n    Checking strum v0.26.3\n   Compiling toml_datetime v0.6.11\n   Compiling winnow v0.5.40\n   Compiling pi_ecs_macros v0.1.0\n    Checking pi_async_graph v0.7.3\n    Checking render_utils v0.2.4 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_utils)\n    Checking graphviz-rust v0.6.6\n    Checking pi_render_graph v0.1.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_graph)\n    Checking windows-targets v0.48.5\n    Checking event-listener-strategy v0.5.4\n    Checking ravif v0.11.12\n   Compiling wgpu-core v25.0.2\n    Checking normpath v1.3.0\n   Compiling bevy_utils_proc_macros v0.13.2\n    Checking hex v0.4.3\n    Checking image v0.25.6\n    Checking cty v0.2.2\n   Compiling rustc-hash v1.1.0\n    Checking pi_any v0.1.1\n   Compiling litrs v0.4.1\n    Checking nonmax v0.5.5\n    Checking pi_slab v0.1.0\n    Checking web-time v0.2.4\n    Checking raw-window-handle v0.4.3\n   Compiling toml_edit v0.19.15\n    Checking async-channel v2.3.1\n    Checking windows-sys v0.48.0\n    Checking pi_slot v0.4.2\n    Checking pi_append_vec v0.6.3\n    Checking bevy_utils v0.13.2\n    Checking pi_arr v0.20.7\n   Compiling wgpu v25.0.2\n   Compiling pi_proc_macros v0.1.0\n   Compiling document-features v0.2.11\n    Checking parry2d v0.13.8\n    Checking parry3d v0.13.8\n    Checking render_crevice v0.3.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_crevice)\n    Checking instant v0.1.13\n    Checking fixedbitset v0.5.7\n    Checking bevy_ptr v0.13.2\n    Checking pi_scene_math v0.0.10 (registry `yn`)\n    Checking atty v0.2.14\n    Checking pi_wy_rng v0.1.0\n   Compiling pi_enum_default_macro v0.1.0\n    Checking humantime v2.2.0\n    Checking pollster v0.2.5\n    Checking float-ord v0.3.2\n    Checking env_logger v0.9.3\n   Compiling pi_world_macros v0.1.3\n    Checking pi_sdf v0.1.31 (registry `yn`)\n    Checking pi_world v0.2.16\n    Checking winit v0.28.0 (registry `yn`)\n    Checking gpu-allocator v0.27.0\nerror: could not compile `pi_world` (lib) due to 2 previous errors; 3 warnings emitted\nwarning: build failed, waiting for other jobs to finish...；另有 1 行输出无法解析",
+        "fix": {
+          "stage": "manual",
+          "action": "clippy-analysis",
+          "params": {
+            "blocked": 0
+          }
+        },
+        "clippyAnalysis": {
+          "diagnostics": [],
+          "parseErrors": 1,
+          "publicContractIssues": [],
+          "publicImplementationIssues": [],
+          "internalIssues": [],
+          "blockedIssues": [],
+          "commandOk": false,
+          "commandError": "warning: Patch `render_compile v0.3.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_compile)` was not used in the crate graph.\nCheck that the patched package version and available features are compatible\nwith the dependency requirements. If the patch has a different version from\nwhat is locked in the Cargo.lock file, run `cargo update` to use the new\nversion. This may also occur with an optional dependency that is not enabled.\n    Checking log v0.4.27\n    Checking bitflags v2.9.1\n   Compiling winapi v0.3.9\n   Compiling rustversion v1.0.21\n   Compiling heck v0.5.0\n   Compiling naga v25.0.1\n    Checking raw-window-handle v0.6.2\n    Checking hexf-parse v0.2.1\n    Checking unicode-ident v1.0.18\n    Checking nalgebra v0.32.6\n   Compiling windows_x86_64_msvc v0.53.0\n    Checking web-sys v0.3.77\n    Checking windows-result v0.2.0\n    Checking av1-grain v0.2.4\n    Checking pi_cache v0.4.3\n    Checking raw-cpuid v11.5.0\n    Checking spirv v0.3.0+sdk-1.3.268.0\n    Checking pathfinder_geometry v0.5.1\n    Checking pi_glow v0.13.2 (registry `yn`)\n    Checking pi_bon v0.3.1\n    Checking allsorts v0.14.2\n    Checking windows-strings v0.1.0\n    Checking rav1e v0.7.1\n   Compiling windows-implement v0.58.0\n    Checking windows-targets v0.53.0\n   Compiling windows-interface v0.58.0\n    Checking libloading v0.8.8\n    Checking pi_atom v0.6.1\n   Compiling glutin_wgl_sys v0.6.1\n   Compiling ash v0.38.0+1.3.281\n   Compiling khronos-egl v6.0.0\n    Checking regex-automata v0.4.9\n    Checking console_log v1.0.0\n    Checking gpu-alloc-types v0.3.0\n   Compiling strum_macros v0.26.4\n    Checking gpu-descriptor-types v0.2.0\n   Compiling wgpu-hal v25.0.2\n    Checking presser v0.3.1\n   Compiling indexmap v2.9.0\n    Checking windows-core v0.58.0\n    Checking gpu-descriptor v0.3.2\n    Checking pi_arr v0.30.0\n    Checking event-listener v5.4.0\n    Checking quanta v0.12.6\n    Checking pi_egl v0.2.2 (registry `yn`)\n   Compiling serde_json v1.0.140\n    Checking pi-async-rt v0.2.5\n    Checking gpu-alloc v0.6.0\n   Compiling into-attr-derive v0.2.1\n    Checking windows v0.58.0\n   Compiling pest_derive v2.8.0\n    Checking windows_x86_64_msvc v0.48.5\n    Checking dot-generator v0.2.0\n    Checking into-attr v0.1.1\n    Checking pi_graph v0.2.1\n   Compiling render_derive v0.2.4 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_derive)\n   Compiling render_crevice_derive v0.1.0 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_crevice\\render_crevice_derive)\n    Checking wgpu-types v25.0.0\n    Checking pest v2.8.0\n   Compiling find-crate v0.6.3\n    Checking pi_assets v0.15.2\n    Checking regex v1.11.1\n    Checking ordered-float v4.6.0\n    Checking range-alloc v0.1.4\n    Checking ryu v1.0.20\n    Checking glow v0.16.0\n    Checking itoa v1.0.15\n    Checking renderdoc-sys v1.1.0\n    Checking strum v0.26.3\n   Compiling toml_datetime v0.6.11\n   Compiling winnow v0.5.40\n   Compiling pi_ecs_macros v0.1.0\n    Checking pi_async_graph v0.7.3\n    Checking render_utils v0.2.4 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_utils)\n    Checking graphviz-rust v0.6.6\n    Checking pi_render_graph v0.1.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_graph)\n    Checking windows-targets v0.48.5\n    Checking event-listener-strategy v0.5.4\n    Checking ravif v0.11.12\n   Compiling wgpu-core v25.0.2\n    Checking normpath v1.3.0\n   Compiling bevy_utils_proc_macros v0.13.2\n    Checking hex v0.4.3\n    Checking image v0.25.6\n    Checking cty v0.2.2\n   Compiling rustc-hash v1.1.0\n    Checking pi_any v0.1.1\n   Compiling litrs v0.4.1\n    Checking nonmax v0.5.5\n    Checking pi_slab v0.1.0\n    Checking web-time v0.2.4\n    Checking raw-window-handle v0.4.3\n   Compiling toml_edit v0.19.15\n    Checking async-channel v2.3.1\n    Checking windows-sys v0.48.0\n    Checking pi_slot v0.4.2\n    Checking pi_append_vec v0.6.3\n    Checking bevy_utils v0.13.2\n    Checking pi_arr v0.20.7\n   Compiling wgpu v25.0.2\n   Compiling pi_proc_macros v0.1.0\n   Compiling document-features v0.2.11\n    Checking parry2d v0.13.8\n    Checking parry3d v0.13.8\n    Checking render_crevice v0.3.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_crevice)\n    Checking instant v0.1.13\n    Checking fixedbitset v0.5.7\n    Checking bevy_ptr v0.13.2\n    Checking pi_scene_math v0.0.10 (registry `yn`)\n    Checking atty v0.2.14\n    Checking pi_wy_rng v0.1.0\n   Compiling pi_enum_default_macro v0.1.0\n    Checking humantime v2.2.0\n    Checking pollster v0.2.5\n    Checking float-ord v0.3.2\n    Checking env_logger v0.9.3\n   Compiling pi_world_macros v0.1.3\n    Checking pi_sdf v0.1.31 (registry `yn`)\n    Checking pi_world v0.2.16\n    Checking winit v0.28.0 (registry `yn`)\n    Checking gpu-allocator v0.27.0\nerror: could not compile `pi_world` (lib) due to 2 previous errors; 3 warnings emitted\nwarning: build failed, waiting for other jobs to finish..."
+        }
+      },
+      {
+        "id": "c-test",
+        "dim": "L0",
+        "category": "command",
+        "status": "fail",
+        "detail": "cargo test 失败：Compiling proc-macro-error-attr v1.0.4",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "c-audit",
+        "dim": "L1",
+        "category": "command",
+        "status": "fail",
+        "detail": "cargo audit 发现漏洞：error: 3 vulnerabilities found!",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "m-doc-build",
+        "dim": "L1",
+        "category": "command",
+        "status": "fail",
+        "detail": "cargo doc 构建失败：error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "c-publish",
+        "dim": "L0",
+        "category": "command",
+        "status": "fail",
+        "detail": "cargo publish --dry-run 失败：error: crates cannot be published to crates.io with dependencies sourced from other",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "d-dup",
+        "dim": "L1",
+        "category": "command",
+        "status": "fail",
+        "detail": "检测到同一依赖多版本（cargo tree --duplicates）",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "d-unused",
+        "dim": "L1",
+        "category": "command",
+        "status": "fail",
+        "detail": "检测到未使用依赖：Analyzing dependencies of crates in this directory...",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "d-deny",
+        "dim": "L2",
+        "category": "command",
+        "status": "fail",
+        "detail": "cargo-deny 检查失败：error[rejected]: failed to satisfy license requirements",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "d-outdated",
+        "dim": "L2",
+        "category": "command",
+        "status": "fail",
+        "detail": "存在陈旧依赖版本：error: failed to select a version for `serde_derive`.",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "t-coverage",
+        "dim": "L2",
+        "category": "command",
+        "status": "fail",
+        "detail": "llvm-cov 覆盖率失败：= note: expected values for `feature` are: `default`, `geterror`, `gl`, `serde`, `single_thread`, `use_wgpu`, `webgl`, `webgl_context`, `webgpu`, and `wgpu`",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "s-unsafe",
+        "dim": "L2",
+        "category": "command",
+        "status": "fail",
+        "detail": "cargo-geiger 审计异常：Compiling thiserror v2.0.12",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      }
+    ],
+    "manualTodos": [
+      {
+        "id": "m-categories",
+        "title": "m-categories: 缺少 categories（crates.io 预定义分类，需到 crates.io/category_slugs 挑选）",
+        "detail": "缺少 categories（crates.io 预定义分类，需到 crates.io/category_slugs 挑选）"
+      },
+      {
+        "id": "f-toolchain",
+        "title": "f-toolchain: 缺少 rust-toolchain.toml（⚠️ 创建后将强制所有协作者使用指定 toolchain，需团队确认后手动添加）",
+        "detail": "缺少 rust-toolchain.toml（⚠️ 创建后将强制所有协作者使用指定 toolchain，需团队确认后手动添加）"
+      },
+      {
+        "id": "m-missing-docs",
+        "title": "m-missing-docs: 源码未声明 missing_docs lint（公共 API 无文档保障；应加 #![warn(missing_docs)]）",
+        "detail": "源码未声明 missing_docs lint（公共 API 无文档保障；应加 #![warn(missing_docs)]）"
+      },
+      {
+        "id": "c-clippy",
+        "title": "c-clippy: cargo clippy 有告警：warning: Patch `render_compile v0.3.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_compile)` was not used in the crate graph.\nCheck that the patched package version and available features are compatible\nwith the dependency requirements. If the patch has a different version from\nwhat is locked in the Cargo.lock file, run `cargo update` to use the new\nversion. This may also occur with an optional dependency that is not enabled.\n    Checking log v0.4.27\n    Checking bitflags v2.9.1\n   Compiling winapi v0.3.9\n   Compiling rustversion v1.0.21\n   Compiling heck v0.5.0\n   Compiling naga v25.0.1\n    Checking raw-window-handle v0.6.2\n    Checking hexf-parse v0.2.1\n    Checking unicode-ident v1.0.18\n    Checking nalgebra v0.32.6\n   Compiling windows_x86_64_msvc v0.53.0\n    Checking web-sys v0.3.77\n    Checking windows-result v0.2.0\n    Checking av1-grain v0.2.4\n    Checking pi_cache v0.4.3\n    Checking raw-cpuid v11.5.0\n    Checking spirv v0.3.0+sdk-1.3.268.0\n    Checking pathfinder_geometry v0.5.1\n    Checking pi_glow v0.13.2 (registry `yn`)\n    Checking pi_bon v0.3.1\n    Checking allsorts v0.14.2\n    Checking windows-strings v0.1.0\n    Checking rav1e v0.7.1\n   Compiling windows-implement v0.58.0\n    Checking windows-targets v0.53.0\n   Compiling windows-interface v0.58.0\n    Checking libloading v0.8.8\n    Checking pi_atom v0.6.1\n   Compiling glutin_wgl_sys v0.6.1\n   Compiling ash v0.38.0+1.3.281\n   Compiling khronos-egl v6.0.0\n    Checking regex-automata v0.4.9\n    Checking console_log v1.0.0\n    Checking gpu-alloc-types v0.3.0\n   Compiling strum_macros v0.26.4\n    Checking gpu-descriptor-types v0.2.0\n   Compiling wgpu-hal v25.0.2\n    Checking presser v0.3.1\n   Compiling indexmap v2.9.0\n    Checking windows-core v0.58.0\n    Checking gpu-descriptor v0.3.2\n    Checking pi_arr v0.30.0\n    Checking event-listener v5.4.0\n    Checking quanta v0.12.6\n    Checking pi_egl v0.2.2 (registry `yn`)\n   Compiling serde_json v1.0.140\n    Checking pi-async-rt v0.2.5\n    Checking gpu-alloc v0.6.0\n   Compiling into-attr-derive v0.2.1\n    Checking windows v0.58.0\n   Compiling pest_derive v2.8.0\n    Checking windows_x86_64_msvc v0.48.5\n    Checking dot-generator v0.2.0\n    Checking into-attr v0.1.1\n    Checking pi_graph v0.2.1\n   Compiling render_derive v0.2.4 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_derive)\n   Compiling render_crevice_derive v0.1.0 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_crevice\\render_crevice_derive)\n    Checking wgpu-types v25.0.0\n    Checking pest v2.8.0\n   Compiling find-crate v0.6.3\n    Checking pi_assets v0.15.2\n    Checking regex v1.11.1\n    Checking ordered-float v4.6.0\n    Checking range-alloc v0.1.4\n    Checking ryu v1.0.20\n    Checking glow v0.16.0\n    Checking itoa v1.0.15\n    Checking renderdoc-sys v1.1.0\n    Checking strum v0.26.3\n   Compiling toml_datetime v0.6.11\n   Compiling winnow v0.5.40\n   Compiling pi_ecs_macros v0.1.0\n    Checking pi_async_graph v0.7.3\n    Checking render_utils v0.2.4 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_utils)\n    Checking graphviz-rust v0.6.6\n    Checking pi_render_graph v0.1.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_graph)\n    Checking windows-targets v0.48.5\n    Checking event-listener-strategy v0.5.4\n    Checking ravif v0.11.12\n   Compiling wgpu-core v25.0.2\n    Checking normpath v1.3.0\n   Compiling bevy_utils_proc_macros v0.13.2\n    Checking hex v0.4.3\n    Checking image v0.25.6\n    Checking cty v0.2.2\n   Compiling rustc-hash v1.1.0\n    Checking pi_any v0.1.1\n   Compiling litrs v0.4.1\n    Checking nonmax v0.5.5\n    Checking pi_slab v0.1.0\n    Checking web-time v0.2.4\n    Checking raw-window-handle v0.4.3\n   Compiling toml_edit v0.19.15\n    Checking async-channel v2.3.1\n    Checking windows-sys v0.48.0\n    Checking pi_slot v0.4.2\n    Checking pi_append_vec v0.6.3\n    Checking bevy_utils v0.13.2\n    Checking pi_arr v0.20.7\n   Compiling wgpu v25.0.2\n   Compiling pi_proc_macros v0.1.0\n   Compiling document-features v0.2.11\n    Checking parry2d v0.13.8\n    Checking parry3d v0.13.8\n    Checking render_crevice v0.3.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_crevice)\n    Checking instant v0.1.13\n    Checking fixedbitset v0.5.7\n    Checking bevy_ptr v0.13.2\n    Checking pi_scene_math v0.0.10 (registry `yn`)\n    Checking atty v0.2.14\n    Checking pi_wy_rng v0.1.0\n   Compiling pi_enum_default_macro v0.1.0\n    Checking humantime v2.2.0\n    Checking pollster v0.2.5\n    Checking float-ord v0.3.2\n    Checking env_logger v0.9.3\n   Compiling pi_world_macros v0.1.3\n    Checking pi_sdf v0.1.31 (registry `yn`)\n    Checking pi_world v0.2.16\n    Checking winit v0.28.0 (registry `yn`)\n    Checking gpu-allocator v0.27.0\nerror: could not compile `pi_world` (lib) due to 2 previous errors; 3 warnings emitted\nwarning: build failed, waiting for other jobs to finish...；另有 1 行输出无法解析",
+        "detail": "cargo clippy 有告警：warning: Patch `render_compile v0.3.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_compile)` was not used in the crate graph.\nCheck that the patched package version and available features are compatible\nwith the dependency requirements. If the patch has a different version from\nwhat is locked in the Cargo.lock file, run `cargo update` to use the new\nversion. This may also occur with an optional dependency that is not enabled.\n    Checking log v0.4.27\n    Checking bitflags v2.9.1\n   Compiling winapi v0.3.9\n   Compiling rustversion v1.0.21\n   Compiling heck v0.5.0\n   Compiling naga v25.0.1\n    Checking raw-window-handle v0.6.2\n    Checking hexf-parse v0.2.1\n    Checking unicode-ident v1.0.18\n    Checking nalgebra v0.32.6\n   Compiling windows_x86_64_msvc v0.53.0\n    Checking web-sys v0.3.77\n    Checking windows-result v0.2.0\n    Checking av1-grain v0.2.4\n    Checking pi_cache v0.4.3\n    Checking raw-cpuid v11.5.0\n    Checking spirv v0.3.0+sdk-1.3.268.0\n    Checking pathfinder_geometry v0.5.1\n    Checking pi_glow v0.13.2 (registry `yn`)\n    Checking pi_bon v0.3.1\n    Checking allsorts v0.14.2\n    Checking windows-strings v0.1.0\n    Checking rav1e v0.7.1\n   Compiling windows-implement v0.58.0\n    Checking windows-targets v0.53.0\n   Compiling windows-interface v0.58.0\n    Checking libloading v0.8.8\n    Checking pi_atom v0.6.1\n   Compiling glutin_wgl_sys v0.6.1\n   Compiling ash v0.38.0+1.3.281\n   Compiling khronos-egl v6.0.0\n    Checking regex-automata v0.4.9\n    Checking console_log v1.0.0\n    Checking gpu-alloc-types v0.3.0\n   Compiling strum_macros v0.26.4\n    Checking gpu-descriptor-types v0.2.0\n   Compiling wgpu-hal v25.0.2\n    Checking presser v0.3.1\n   Compiling indexmap v2.9.0\n    Checking windows-core v0.58.0\n    Checking gpu-descriptor v0.3.2\n    Checking pi_arr v0.30.0\n    Checking event-listener v5.4.0\n    Checking quanta v0.12.6\n    Checking pi_egl v0.2.2 (registry `yn`)\n   Compiling serde_json v1.0.140\n    Checking pi-async-rt v0.2.5\n    Checking gpu-alloc v0.6.0\n   Compiling into-attr-derive v0.2.1\n    Checking windows v0.58.0\n   Compiling pest_derive v2.8.0\n    Checking windows_x86_64_msvc v0.48.5\n    Checking dot-generator v0.2.0\n    Checking into-attr v0.1.1\n    Checking pi_graph v0.2.1\n   Compiling render_derive v0.2.4 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_derive)\n   Compiling render_crevice_derive v0.1.0 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_crevice\\render_crevice_derive)\n    Checking wgpu-types v25.0.0\n    Checking pest v2.8.0\n   Compiling find-crate v0.6.3\n    Checking pi_assets v0.15.2\n    Checking regex v1.11.1\n    Checking ordered-float v4.6.0\n    Checking range-alloc v0.1.4\n    Checking ryu v1.0.20\n    Checking glow v0.16.0\n    Checking itoa v1.0.15\n    Checking renderdoc-sys v1.1.0\n    Checking strum v0.26.3\n   Compiling toml_datetime v0.6.11\n   Compiling winnow v0.5.40\n   Compiling pi_ecs_macros v0.1.0\n    Checking pi_async_graph v0.7.3\n    Checking render_utils v0.2.4 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_utils)\n    Checking graphviz-rust v0.6.6\n    Checking pi_render_graph v0.1.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_graph)\n    Checking windows-targets v0.48.5\n    Checking event-listener-strategy v0.5.4\n    Checking ravif v0.11.12\n   Compiling wgpu-core v25.0.2\n    Checking normpath v1.3.0\n   Compiling bevy_utils_proc_macros v0.13.2\n    Checking hex v0.4.3\n    Checking image v0.25.6\n    Checking cty v0.2.2\n   Compiling rustc-hash v1.1.0\n    Checking pi_any v0.1.1\n   Compiling litrs v0.4.1\n    Checking nonmax v0.5.5\n    Checking pi_slab v0.1.0\n    Checking web-time v0.2.4\n    Checking raw-window-handle v0.4.3\n   Compiling toml_edit v0.19.15\n    Checking async-channel v2.3.1\n    Checking windows-sys v0.48.0\n    Checking pi_slot v0.4.2\n    Checking pi_append_vec v0.6.3\n    Checking bevy_utils v0.13.2\n    Checking pi_arr v0.20.7\n   Compiling wgpu v25.0.2\n   Compiling pi_proc_macros v0.1.0\n   Compiling document-features v0.2.11\n    Checking parry2d v0.13.8\n    Checking parry3d v0.13.8\n    Checking render_crevice v0.3.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_crevice)\n    Checking instant v0.1.13\n    Checking fixedbitset v0.5.7\n    Checking bevy_ptr v0.13.2\n    Checking pi_scene_math v0.0.10 (registry `yn`)\n    Checking atty v0.2.14\n    Checking pi_wy_rng v0.1.0\n   Compiling pi_enum_default_macro v0.1.0\n    Checking humantime v2.2.0\n    Checking pollster v0.2.5\n    Checking float-ord v0.3.2\n    Checking env_logger v0.9.3\n   Compiling pi_world_macros v0.1.3\n    Checking pi_sdf v0.1.31 (registry `yn`)\n    Checking pi_world v0.2.16\n    Checking winit v0.28.0 (registry `yn`)\n    Checking gpu-allocator v0.27.0\nerror: could not compile `pi_world` (lib) due to 2 previous errors; 3 warnings emitted\nwarning: build failed, waiting for other jobs to finish...；另有 1 行输出无法解析"
+      },
+      {
+        "id": "c-test",
+        "title": "c-test: cargo test 失败：Compiling proc-macro-error-attr v1.0.4",
+        "detail": "cargo test 失败：Compiling proc-macro-error-attr v1.0.4"
+      },
+      {
+        "id": "c-audit",
+        "title": "c-audit: cargo audit 发现漏洞：error: 3 vulnerabilities found!",
+        "detail": "cargo audit 发现漏洞：error: 3 vulnerabilities found!"
+      },
+      {
+        "id": "m-doc-build",
+        "title": "m-doc-build: cargo doc 构建失败：error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`",
+        "detail": "cargo doc 构建失败：error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`"
+      },
+      {
+        "id": "c-publish",
+        "title": "c-publish: cargo publish --dry-run 失败：error: crates cannot be published to crates.io with dependencies sourced from other",
+        "detail": "cargo publish --dry-run 失败：error: crates cannot be published to crates.io with dependencies sourced from other"
+      },
+      {
+        "id": "d-dup",
+        "title": "d-dup: 检测到同一依赖多版本（cargo tree --duplicates）",
+        "detail": "检测到同一依赖多版本（cargo tree --duplicates）"
+      },
+      {
+        "id": "d-unused",
+        "title": "d-unused: 检测到未使用依赖：Analyzing dependencies of crates in this directory...",
+        "detail": "检测到未使用依赖：Analyzing dependencies of crates in this directory..."
+      },
+      {
+        "id": "d-deny",
+        "title": "d-deny: cargo-deny 检查失败：error[rejected]: failed to satisfy license requirements",
+        "detail": "cargo-deny 检查失败：error[rejected]: failed to satisfy license requirements"
+      },
+      {
+        "id": "d-outdated",
+        "title": "d-outdated: 存在陈旧依赖版本：error: failed to select a version for `serde_derive`.",
+        "detail": "存在陈旧依赖版本：error: failed to select a version for `serde_derive`."
+      },
+      {
+        "id": "t-coverage",
+        "title": "t-coverage: llvm-cov 覆盖率失败：= note: expected values for `feature` are: `default`, `geterror`, `gl`, `serde`, `single_thread`, `use_wgpu`, `webgl`, `webgl_context`, `webgpu`, and `wgpu`",
+        "detail": "llvm-cov 覆盖率失败：= note: expected values for `feature` are: `default`, `geterror`, `gl`, `serde`, `single_thread`, `use_wgpu`, `webgl`, `webgl_context`, `webgpu`, and `wgpu`"
+      },
+      {
+        "id": "s-unsafe",
+        "title": "s-unsafe: cargo-geiger 审计异常：Compiling thiserror v2.0.12",
+        "detail": "cargo-geiger 审计异常：Compiling thiserror v2.0.12"
+      }
+    ]
+  },
+  "after": {
+    "schemaVersion": 1,
+    "projectRoot": "E:\\Rust\\PI_PI\\pi_postprocess",
+    "cargoVersion": "cargo 1.87.0-nightly (2622e844b 2025-02-28)",
+    "isGit": true,
+    "workspace": {
+      "isWorkspace": false,
+      "members": [
+        "path+file:///E:/Rust/PI_PI/pi_postprocess"
+      ]
+    },
+    "dims": [
+      "L0",
+      "L1",
+      "L2"
+    ],
+    "summary": {
+      "total": 35,
+      "pass": 19,
+      "fail": 16,
+      "skip": 0
+    },
+    "checks": [
+      {
+        "id": "m-license",
+        "dim": "L0",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "license=MIT"
+      },
+      {
+        "id": "m-description",
+        "dim": "L0",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "description 已声明"
+      },
+      {
+        "id": "m-version",
+        "dim": "L0",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "version=0.3.1"
+      },
+      {
+        "id": "m-edition",
+        "dim": "L0",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "edition=2021"
+      },
+      {
+        "id": "m-repository",
+        "dim": "L0",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "repository=https://github.com/GaiaWorld/pi_post_process.git"
+      },
+      {
+        "id": "f-structure",
+        "dim": "L0",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "lib 入口存在"
+      },
+      {
+        "id": "m-rust-version",
+        "dim": "L1",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "rust-version=1.75"
+      },
+      {
+        "id": "m-features",
+        "dim": "L1",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "无 optional 依赖"
+      },
+      {
+        "id": "m-keywords",
+        "dim": "L1",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "keywords=pi_postprocess, rust"
+      },
+      {
+        "id": "m-categories",
+        "dim": "L2",
+        "category": "manifest",
+        "status": "fail",
+        "detail": "缺少 categories（crates.io 预定义分类，需到 crates.io/category_slugs 挑选）",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "m-documentation",
+        "dim": "L1",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "documentation=https://docs.rs/pi_postprocess"
+      },
+      {
+        "id": "m-readme-field",
+        "dim": "L1",
+        "category": "manifest",
+        "status": "pass",
+        "detail": "readme=README.md"
+      },
+      {
+        "id": "g-gitignore",
+        "dim": "L0",
+        "category": "git",
+        "status": "pass",
+        "detail": ".gitignore 已忽略 /target"
+      },
+      {
+        "id": "f-tests",
+        "dim": "L1",
+        "category": "filesystem",
+        "status": "pass",
+        "detail": "tests/ 目录存在"
+      },
+      {
+        "id": "f-docs",
+        "dim": "L1",
+        "category": "filesystem",
+        "status": "pass",
+        "detail": "crate 根文档 //! 存在"
+      },
+      {
+        "id": "r-readme",
+        "dim": "L1",
+        "category": "filesystem",
+        "status": "pass",
+        "detail": "README.md 存在且有内容"
+      },
+      {
+        "id": "f-changelog",
+        "dim": "L2",
+        "category": "filesystem",
+        "status": "fail",
+        "detail": "缺少 CHANGELOG.md",
+        "fix": {
+          "stage": "auto",
+          "action": "create-file",
+          "params": {
+            "file": "CHANGELOG.md"
+          }
+        }
+      },
+      {
+        "id": "f-toolchain",
+        "dim": "L2",
+        "category": "filesystem",
+        "status": "fail",
+        "detail": "缺少 rust-toolchain.toml（⚠️ 创建后将强制所有协作者使用指定 toolchain，需团队确认后手动添加）",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "r-license-file",
+        "dim": "L0",
+        "category": "filesystem",
+        "status": "pass",
+        "detail": "LICENSE 文件存在"
+      },
+      {
+        "id": "m-lock",
+        "dim": "L1",
+        "category": "git",
+        "status": "pass",
+        "detail": "纯 lib：Cargo.lock 未提交（符合惯例）"
+      },
+      {
+        "id": "m-profile",
+        "dim": "L2",
+        "category": "manifest",
+        "status": "fail",
+        "detail": "[profile.release] 缺少 lto、strip（体积/性能优化）",
+        "fix": {
+          "stage": "confirm",
+          "action": "manifest-patch",
+          "params": {
+            "field": "profile.release"
+          }
+        }
+      },
+      {
+        "id": "m-missing-docs",
+        "dim": "L1",
+        "category": "filesystem",
+        "status": "fail",
+        "detail": "源码未声明 missing_docs lint（公共 API 无文档保障；应加 #![warn(missing_docs)]）",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "r-registry",
+        "dim": "L1",
+        "category": "filesystem",
+        "status": "pass",
+        "detail": "publish 默认 crates.io，无私有 registry 需求"
+      },
+      {
+        "id": "c-fmt",
+        "dim": "L1",
+        "category": "command",
+        "status": "pass",
+        "detail": "cargo fmt --check 通过"
+      },
+      {
+        "id": "c-clippy",
+        "dim": "L1",
+        "category": "command",
+        "status": "fail",
+        "detail": "cargo clippy 有告警：error[E0308]: mismatched types",
+        "fix": {
+          "stage": "auto",
+          "action": "clippy-fix",
+          "params": {}
+        }
+      },
+      {
+        "id": "c-test",
+        "dim": "L0",
+        "category": "command",
+        "status": "fail",
+        "detail": "cargo test 失败：Compiling proc-macro-error-attr v1.0.4",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "c-audit",
+        "dim": "L1",
+        "category": "command",
+        "status": "fail",
+        "detail": "cargo audit 发现漏洞：error: couldn't fetch advisory database: git operation failed: failed to prepare fetch",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "m-doc-build",
+        "dim": "L1",
+        "category": "command",
+        "status": "fail",
+        "detail": "cargo doc 构建失败：error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "c-publish",
+        "dim": "L0",
+        "category": "command",
+        "status": "fail",
+        "detail": "cargo publish --dry-run 失败：error: crates cannot be published to crates.io with dependencies sourced from other",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "d-dup",
+        "dim": "L1",
+        "category": "command",
+        "status": "fail",
+        "detail": "检测到同一依赖多版本（cargo tree --duplicates）",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "d-unused",
+        "dim": "L1",
+        "category": "command",
+        "status": "fail",
+        "detail": "检测到未使用依赖：Analyzing dependencies of crates in this directory...",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "d-deny",
+        "dim": "L2",
+        "category": "command",
+        "status": "fail",
+        "detail": "cargo-deny 检查失败：error[rejected]: failed to satisfy license requirements",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "d-outdated",
+        "dim": "L2",
+        "category": "command",
+        "status": "fail",
+        "detail": "存在陈旧依赖版本：error: failed to select a version for `serde_derive`.",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "t-coverage",
+        "dim": "L2",
+        "category": "command",
+        "status": "fail",
+        "detail": "llvm-cov 覆盖率失败：= note: expected values for `feature` are: `default`, `geterror`, `gl`, `serde`, `single_thread`, `use_wgpu`, `webgl`, `webgl_context`, `webgpu`, and `wgpu`",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      },
+      {
+        "id": "s-unsafe",
+        "dim": "L2",
+        "category": "command",
+        "status": "fail",
+        "detail": "cargo-geiger 审计异常：命令超时",
+        "fix": {
+          "stage": "manual",
+          "action": "manual",
+          "params": {}
+        }
+      }
+    ],
+    "manualTodos": [
+      {
+        "id": "m-categories",
+        "title": "m-categories: 缺少 categories（crates.io 预定义分类，需到 crates.io/category_slugs 挑选）",
+        "detail": "缺少 categories（crates.io 预定义分类，需到 crates.io/category_slugs 挑选）"
+      },
+      {
+        "id": "f-toolchain",
+        "title": "f-toolchain: 缺少 rust-toolchain.toml（⚠️ 创建后将强制所有协作者使用指定 toolchain，需团队确认后手动添加）",
+        "detail": "缺少 rust-toolchain.toml（⚠️ 创建后将强制所有协作者使用指定 toolchain，需团队确认后手动添加）"
+      },
+      {
+        "id": "m-missing-docs",
+        "title": "m-missing-docs: 源码未声明 missing_docs lint（公共 API 无文档保障；应加 #![warn(missing_docs)]）",
+        "detail": "源码未声明 missing_docs lint（公共 API 无文档保障；应加 #![warn(missing_docs)]）"
+      },
+      {
+        "id": "c-test",
+        "title": "c-test: cargo test 失败：Compiling proc-macro-error-attr v1.0.4",
+        "detail": "cargo test 失败：Compiling proc-macro-error-attr v1.0.4"
+      },
+      {
+        "id": "c-audit",
+        "title": "c-audit: cargo audit 发现漏洞：error: couldn't fetch advisory database: git operation failed: failed to prepare fetch",
+        "detail": "cargo audit 发现漏洞：error: couldn't fetch advisory database: git operation failed: failed to prepare fetch"
+      },
+      {
+        "id": "m-doc-build",
+        "title": "m-doc-build: cargo doc 构建失败：error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`",
+        "detail": "cargo doc 构建失败：error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`"
+      },
+      {
+        "id": "c-publish",
+        "title": "c-publish: cargo publish --dry-run 失败：error: crates cannot be published to crates.io with dependencies sourced from other",
+        "detail": "cargo publish --dry-run 失败：error: crates cannot be published to crates.io with dependencies sourced from other"
+      },
+      {
+        "id": "d-dup",
+        "title": "d-dup: 检测到同一依赖多版本（cargo tree --duplicates）",
+        "detail": "检测到同一依赖多版本（cargo tree --duplicates）"
+      },
+      {
+        "id": "d-unused",
+        "title": "d-unused: 检测到未使用依赖：Analyzing dependencies of crates in this directory...",
+        "detail": "检测到未使用依赖：Analyzing dependencies of crates in this directory..."
+      },
+      {
+        "id": "d-deny",
+        "title": "d-deny: cargo-deny 检查失败：error[rejected]: failed to satisfy license requirements",
+        "detail": "cargo-deny 检查失败：error[rejected]: failed to satisfy license requirements"
+      },
+      {
+        "id": "d-outdated",
+        "title": "d-outdated: 存在陈旧依赖版本：error: failed to select a version for `serde_derive`.",
+        "detail": "存在陈旧依赖版本：error: failed to select a version for `serde_derive`."
+      },
+      {
+        "id": "t-coverage",
+        "title": "t-coverage: llvm-cov 覆盖率失败：= note: expected values for `feature` are: `default`, `geterror`, `gl`, `serde`, `single_thread`, `use_wgpu`, `webgl`, `webgl_context`, `webgpu`, and `wgpu`",
+        "detail": "llvm-cov 覆盖率失败：= note: expected values for `feature` are: `default`, `geterror`, `gl`, `serde`, `single_thread`, `use_wgpu`, `webgl`, `webgl_context`, `webgpu`, and `wgpu`"
+      },
+      {
+        "id": "s-unsafe",
+        "title": "s-unsafe: cargo-geiger 审计异常：命令超时",
+        "detail": "cargo-geiger 审计异常：命令超时"
+      }
+    ]
+  },
+  "residual": [
+    "m-missing-docs",
+    "c-clippy",
+    "c-test",
+    "c-audit",
+    "m-doc-build",
+    "c-publish",
+    "d-dup",
+    "d-unused"
+  ],
+  "manualTodos": [
+    {
+      "id": "m-missing-docs",
+      "title": "m-missing-docs: 源码未声明 missing_docs lint（公共 API 无文档保障；应加 #![warn(missing_docs)]）",
+      "detail": "源码未声明 missing_docs lint（公共 API 无文档保障；应加 #![warn(missing_docs)]）"
+    },
+    {
+      "id": "c-clippy",
+      "title": "c-clippy: cargo clippy 有告警：warning: Patch `render_compile v0.3.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_compile)` was not used in the crate graph.\nCheck that the patched package version and available features are compatible\nwith the dependency requirements. If the patch has a different version from\nwhat is locked in the Cargo.lock file, run `cargo update` to use the new\nversion. This may also occur with an optional dependency that is not enabled.\n    Checking log v0.4.27\n    Checking bitflags v2.9.1\n   Compiling winapi v0.3.9\n   Compiling rustversion v1.0.21\n   Compiling heck v0.5.0\n   Compiling naga v25.0.1\n    Checking raw-window-handle v0.6.2\n    Checking hexf-parse v0.2.1\n    Checking unicode-ident v1.0.18\n    Checking nalgebra v0.32.6\n   Compiling windows_x86_64_msvc v0.53.0\n    Checking web-sys v0.3.77\n    Checking windows-result v0.2.0\n    Checking av1-grain v0.2.4\n    Checking pi_cache v0.4.3\n    Checking raw-cpuid v11.5.0\n    Checking spirv v0.3.0+sdk-1.3.268.0\n    Checking pathfinder_geometry v0.5.1\n    Checking pi_glow v0.13.2 (registry `yn`)\n    Checking pi_bon v0.3.1\n    Checking allsorts v0.14.2\n    Checking windows-strings v0.1.0\n    Checking rav1e v0.7.1\n   Compiling windows-implement v0.58.0\n    Checking windows-targets v0.53.0\n   Compiling windows-interface v0.58.0\n    Checking libloading v0.8.8\n    Checking pi_atom v0.6.1\n   Compiling glutin_wgl_sys v0.6.1\n   Compiling ash v0.38.0+1.3.281\n   Compiling khronos-egl v6.0.0\n    Checking regex-automata v0.4.9\n    Checking console_log v1.0.0\n    Checking gpu-alloc-types v0.3.0\n   Compiling strum_macros v0.26.4\n    Checking gpu-descriptor-types v0.2.0\n   Compiling wgpu-hal v25.0.2\n    Checking presser v0.3.1\n   Compiling indexmap v2.9.0\n    Checking windows-core v0.58.0\n    Checking gpu-descriptor v0.3.2\n    Checking pi_arr v0.30.0\n    Checking event-listener v5.4.0\n    Checking quanta v0.12.6\n    Checking pi_egl v0.2.2 (registry `yn`)\n   Compiling serde_json v1.0.140\n    Checking pi-async-rt v0.2.5\n    Checking gpu-alloc v0.6.0\n   Compiling into-attr-derive v0.2.1\n    Checking windows v0.58.0\n   Compiling pest_derive v2.8.0\n    Checking windows_x86_64_msvc v0.48.5\n    Checking dot-generator v0.2.0\n    Checking into-attr v0.1.1\n    Checking pi_graph v0.2.1\n   Compiling render_derive v0.2.4 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_derive)\n   Compiling render_crevice_derive v0.1.0 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_crevice\\render_crevice_derive)\n    Checking wgpu-types v25.0.0\n    Checking pest v2.8.0\n   Compiling find-crate v0.6.3\n    Checking pi_assets v0.15.2\n    Checking regex v1.11.1\n    Checking ordered-float v4.6.0\n    Checking range-alloc v0.1.4\n    Checking ryu v1.0.20\n    Checking glow v0.16.0\n    Checking itoa v1.0.15\n    Checking renderdoc-sys v1.1.0\n    Checking strum v0.26.3\n   Compiling toml_datetime v0.6.11\n   Compiling winnow v0.5.40\n   Compiling pi_ecs_macros v0.1.0\n    Checking pi_async_graph v0.7.3\n    Checking render_utils v0.2.4 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_utils)\n    Checking graphviz-rust v0.6.6\n    Checking pi_render_graph v0.1.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_graph)\n    Checking windows-targets v0.48.5\n    Checking event-listener-strategy v0.5.4\n    Checking ravif v0.11.12\n   Compiling wgpu-core v25.0.2\n    Checking normpath v1.3.0\n   Compiling bevy_utils_proc_macros v0.13.2\n    Checking hex v0.4.3\n    Checking image v0.25.6\n    Checking cty v0.2.2\n   Compiling rustc-hash v1.1.0\n    Checking pi_any v0.1.1\n   Compiling litrs v0.4.1\n    Checking nonmax v0.5.5\n    Checking pi_slab v0.1.0\n    Checking web-time v0.2.4\n    Checking raw-window-handle v0.4.3\n   Compiling toml_edit v0.19.15\n    Checking async-channel v2.3.1\n    Checking windows-sys v0.48.0\n    Checking pi_slot v0.4.2\n    Checking pi_append_vec v0.6.3\n    Checking bevy_utils v0.13.2\n    Checking pi_arr v0.20.7\n   Compiling wgpu v25.0.2\n   Compiling pi_proc_macros v0.1.0\n   Compiling document-features v0.2.11\n    Checking parry2d v0.13.8\n    Checking parry3d v0.13.8\n    Checking render_crevice v0.3.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_crevice)\n    Checking instant v0.1.13\n    Checking fixedbitset v0.5.7\n    Checking bevy_ptr v0.13.2\n    Checking pi_scene_math v0.0.10 (registry `yn`)\n    Checking atty v0.2.14\n    Checking pi_wy_rng v0.1.0\n   Compiling pi_enum_default_macro v0.1.0\n    Checking humantime v2.2.0\n    Checking pollster v0.2.5\n    Checking float-ord v0.3.2\n    Checking env_logger v0.9.3\n   Compiling pi_world_macros v0.1.3\n    Checking pi_sdf v0.1.31 (registry `yn`)\n    Checking pi_world v0.2.16\n    Checking winit v0.28.0 (registry `yn`)\n    Checking gpu-allocator v0.27.0\nerror: could not compile `pi_world` (lib) due to 2 previous errors; 3 warnings emitted\nwarning: build failed, waiting for other jobs to finish...；另有 1 行输出无法解析",
+      "detail": "cargo clippy 有告警：warning: Patch `render_compile v0.3.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_compile)` was not used in the crate graph.\nCheck that the patched package version and available features are compatible\nwith the dependency requirements. If the patch has a different version from\nwhat is locked in the Cargo.lock file, run `cargo update` to use the new\nversion. This may also occur with an optional dependency that is not enabled.\n    Checking log v0.4.27\n    Checking bitflags v2.9.1\n   Compiling winapi v0.3.9\n   Compiling rustversion v1.0.21\n   Compiling heck v0.5.0\n   Compiling naga v25.0.1\n    Checking raw-window-handle v0.6.2\n    Checking hexf-parse v0.2.1\n    Checking unicode-ident v1.0.18\n    Checking nalgebra v0.32.6\n   Compiling windows_x86_64_msvc v0.53.0\n    Checking web-sys v0.3.77\n    Checking windows-result v0.2.0\n    Checking av1-grain v0.2.4\n    Checking pi_cache v0.4.3\n    Checking raw-cpuid v11.5.0\n    Checking spirv v0.3.0+sdk-1.3.268.0\n    Checking pathfinder_geometry v0.5.1\n    Checking pi_glow v0.13.2 (registry `yn`)\n    Checking pi_bon v0.3.1\n    Checking allsorts v0.14.2\n    Checking windows-strings v0.1.0\n    Checking rav1e v0.7.1\n   Compiling windows-implement v0.58.0\n    Checking windows-targets v0.53.0\n   Compiling windows-interface v0.58.0\n    Checking libloading v0.8.8\n    Checking pi_atom v0.6.1\n   Compiling glutin_wgl_sys v0.6.1\n   Compiling ash v0.38.0+1.3.281\n   Compiling khronos-egl v6.0.0\n    Checking regex-automata v0.4.9\n    Checking console_log v1.0.0\n    Checking gpu-alloc-types v0.3.0\n   Compiling strum_macros v0.26.4\n    Checking gpu-descriptor-types v0.2.0\n   Compiling wgpu-hal v25.0.2\n    Checking presser v0.3.1\n   Compiling indexmap v2.9.0\n    Checking windows-core v0.58.0\n    Checking gpu-descriptor v0.3.2\n    Checking pi_arr v0.30.0\n    Checking event-listener v5.4.0\n    Checking quanta v0.12.6\n    Checking pi_egl v0.2.2 (registry `yn`)\n   Compiling serde_json v1.0.140\n    Checking pi-async-rt v0.2.5\n    Checking gpu-alloc v0.6.0\n   Compiling into-attr-derive v0.2.1\n    Checking windows v0.58.0\n   Compiling pest_derive v2.8.0\n    Checking windows_x86_64_msvc v0.48.5\n    Checking dot-generator v0.2.0\n    Checking into-attr v0.1.1\n    Checking pi_graph v0.2.1\n   Compiling render_derive v0.2.4 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_derive)\n   Compiling render_crevice_derive v0.1.0 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_crevice\\render_crevice_derive)\n    Checking wgpu-types v25.0.0\n    Checking pest v2.8.0\n   Compiling find-crate v0.6.3\n    Checking pi_assets v0.15.2\n    Checking regex v1.11.1\n    Checking ordered-float v4.6.0\n    Checking range-alloc v0.1.4\n    Checking ryu v1.0.20\n    Checking glow v0.16.0\n    Checking itoa v1.0.15\n    Checking renderdoc-sys v1.1.0\n    Checking strum v0.26.3\n   Compiling toml_datetime v0.6.11\n   Compiling winnow v0.5.40\n   Compiling pi_ecs_macros v0.1.0\n    Checking pi_async_graph v0.7.3\n    Checking render_utils v0.2.4 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_utils)\n    Checking graphviz-rust v0.6.6\n    Checking pi_render_graph v0.1.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_graph)\n    Checking windows-targets v0.48.5\n    Checking event-listener-strategy v0.5.4\n    Checking ravif v0.11.12\n   Compiling wgpu-core v25.0.2\n    Checking normpath v1.3.0\n   Compiling bevy_utils_proc_macros v0.13.2\n    Checking hex v0.4.3\n    Checking image v0.25.6\n    Checking cty v0.2.2\n   Compiling rustc-hash v1.1.0\n    Checking pi_any v0.1.1\n   Compiling litrs v0.4.1\n    Checking nonmax v0.5.5\n    Checking pi_slab v0.1.0\n    Checking web-time v0.2.4\n    Checking raw-window-handle v0.4.3\n   Compiling toml_edit v0.19.15\n    Checking async-channel v2.3.1\n    Checking windows-sys v0.48.0\n    Checking pi_slot v0.4.2\n    Checking pi_append_vec v0.6.3\n    Checking bevy_utils v0.13.2\n    Checking pi_arr v0.20.7\n   Compiling wgpu v25.0.2\n   Compiling pi_proc_macros v0.1.0\n   Compiling document-features v0.2.11\n    Checking parry2d v0.13.8\n    Checking parry3d v0.13.8\n    Checking render_crevice v0.3.1 (E:\\Rust\\PI_PI\\pi_render\\crates\\render_crevice)\n    Checking instant v0.1.13\n    Checking fixedbitset v0.5.7\n    Checking bevy_ptr v0.13.2\n    Checking pi_scene_math v0.0.10 (registry `yn`)\n    Checking atty v0.2.14\n    Checking pi_wy_rng v0.1.0\n   Compiling pi_enum_default_macro v0.1.0\n    Checking humantime v2.2.0\n    Checking pollster v0.2.5\n    Checking float-ord v0.3.2\n    Checking env_logger v0.9.3\n   Compiling pi_world_macros v0.1.3\n    Checking pi_sdf v0.1.31 (registry `yn`)\n    Checking pi_world v0.2.16\n    Checking winit v0.28.0 (registry `yn`)\n    Checking gpu-allocator v0.27.0\nerror: could not compile `pi_world` (lib) due to 2 previous errors; 3 warnings emitted\nwarning: build failed, waiting for other jobs to finish...；另有 1 行输出无法解析"
+    },
+    {
+      "id": "c-test",
+      "title": "c-test: cargo test 失败：Compiling proc-macro-error-attr v1.0.4",
+      "detail": "cargo test 失败：Compiling proc-macro-error-attr v1.0.4"
+    },
+    {
+      "id": "c-audit",
+      "title": "c-audit: cargo audit 发现漏洞：error: 3 vulnerabilities found!",
+      "detail": "cargo audit 发现漏洞：error: 3 vulnerabilities found!"
+    },
+    {
+      "id": "m-doc-build",
+      "title": "m-doc-build: cargo doc 构建失败：error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`",
+      "detail": "cargo doc 构建失败：error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`"
+    },
+    {
+      "id": "c-publish",
+      "title": "c-publish: cargo publish --dry-run 失败：error: crates cannot be published to crates.io with dependencies sourced from other",
+      "detail": "cargo publish --dry-run 失败：error: crates cannot be published to crates.io with dependencies sourced from other"
+    },
+    {
+      "id": "d-dup",
+      "title": "d-dup: 检测到同一依赖多版本（cargo tree --duplicates）",
+      "detail": "检测到同一依赖多版本（cargo tree --duplicates）"
+    },
+    {
+      "id": "d-unused",
+      "title": "d-unused: 检测到未使用依赖：Analyzing dependencies of crates in this directory...",
+      "detail": "检测到未使用依赖：Analyzing dependencies of crates in this directory..."
+    }
+  ],
+  "commitHint": "feat(crate-standardization): 修复 crate 规范问题 0 项\n"
+}

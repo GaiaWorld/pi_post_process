@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "projectRoot": "E:\\Rust\\PI_PI\\pi_postprocess",
+  "cargoVersion": "cargo 1.87.0-nightly (2622e844b 2025-02-28)",
+  "isGit": true,
+  "workspace": {
+    "isWorkspace": false,
+    "members": [
+      "path+file:///E:/Rust/PI_PI/pi_postprocess"
+    ]
+  },
+  "dims": [
+    "L0",
+    "L1",
+    "L2"
+  ],
+  "summary": {
+    "total": 35,
+    "pass": 19,
+    "fail": 16,
+    "skip": 0
+  },
+  "checks": [
+    {
+      "id": "m-license",
+      "dim": "L0",
+      "category": "manifest",
+      "status": "pass",
+      "detail": "license=MIT"
+    },
+    {
+      "id": "m-description",
+      "dim": "L0",
+      "category": "manifest",
+      "status": "pass",
+      "detail": "description 已声明"
+    },
+    {
+      "id": "m-version",
+      "dim": "L0",
+      "category": "manifest",
+      "status": "pass",
+      "detail": "version=0.3.1"
+    },
+    {
+      "id": "m-edition",
+      "dim": "L0",
+      "category": "manifest",
+      "status": "pass",
+      "detail": "edition=2021"
+    },
+    {
+      "id": "m-repository",
+      "dim": "L0",
+      "category": "manifest",
+      "status": "pass",
+      "detail": "repository=https://github.com/GaiaWorld/pi_post_process.git"
+    },
+    {
+      "id": "f-structure",
+      "dim": "L0",
+      "category": "manifest",
+      "status": "pass",
+      "detail": "lib 入口存在"
+    },
+    {
+      "id": "m-rust-version",
+      "dim": "L1",
+      "category": "manifest",
+      "status": "pass",
+      "detail": "rust-version=1.75"
+    },
+    {
+      "id": "m-features",
+      "dim": "L1",
+      "category": "manifest",
+      "status": "pass",
+      "detail": "无 optional 依赖"
+    },
+    {
+      "id": "m-keywords",
+      "dim": "L1",
+      "category": "manifest",
+      "status": "pass",
+      "detail": "keywords=pi_postprocess, rust"
+    },
+    {
+      "id": "m-categories",
+      "dim": "L2",
+      "category": "manifest",
+      "status": "fail",
+      "detail": "缺少 categories（crates.io 预定义分类，需到 crates.io/category_slugs 挑选）",
+      "fix": {
+        "stage": "manual",
+        "action": "manual",
+        "params": {}
+      }
+    },
+    {
+      "id": "m-documentation",
+      "dim": "L1",
+      "category": "manifest",
+      "status": "pass",
+      "detail": "documentation=https://docs.rs/pi_postprocess"
+    },
+    {
+      "id": "m-readme-field",
+      "dim": "L1",
+      "category": "manifest",
+      "status": "pass",
+      "detail": "readme=README.md"
+    },
+    {
+      "id": "g-gitignore",
+      "dim": "L0",
+      "category": "git",
+      "status": "pass",
+      "detail": ".gitignore 已忽略 /target"
+    },
+    {
+      "id": "f-tests",
+      "dim": "L1",
+      "category": "filesystem",
+      "status": "pass",
+      "detail": "tests/ 目录存在"
+    },
+    {
+      "id": "f-docs",
+      "dim": "L1",
+      "category": "filesystem",
+      "status": "pass",
+      "detail": "crate 根文档 //! 存在"
+    },
+    {
+      "id": "r-readme",
+      "dim": "L1",
+      "category": "filesystem",
+      "status": "pass",
+      "detail": "README.md 存在且有内容"
+    },
+    {
+      "id": "f-changelog",
+      "dim": "L2",
+      "category": "filesystem",
+      "status": "fail",
+      "detail": "缺少 CHANGELOG.md",
+      "fix": {
+        "stage": "auto",
+        "action": "create-file",
+        "params": {
+          "file": "CHANGELOG.md"
+        }
+      }
+    },
+    {
+      "id": "f-toolchain",
+      "dim": "L2",
+      "category": "filesystem",
+      "status": "fail",
+      "detail": "缺少 rust-toolchain.toml（⚠️ 创建后将强制所有协作者使用指定 toolchain，需团队确认后手动添加）",
+      "fix": {
+        "stage": "manual",
+        "action": "manual",
+        "params": {}
+      }
+    },
+    {
+      "id": "r-license-file",
+      "dim": "L0",
+      "category": "filesystem",
+      "status": "pass",
+      "detail": "LICENSE 文件存在"
+    },
+    {
+      "id": "m-lock",
+      "dim": "L1",
+      "category": "git",
+      "status": "pass",
+      "detail": "纯 lib：Cargo.lock 未提交（符合惯例）"
+    },
+    {
+      "id": "m-profile",
+      "dim": "L2",
+      "category": "manifest",
+      "status": "fail",
+      "detail": "[profile.release] 缺少 lto、strip（体积/性能优化）",
+      "fix": {
+        "stage": "confirm",
+        "action": "manifest-patch",
+        "params": {
+          "field": "profile.release"
+        }
+      }
+    },
+    {
+      "id": "m-missing-docs",
+      "dim": "L1",
+      "category": "filesystem",
+      "status": "fail",
+      "detail": "源码未声明 missing_docs lint（公共 API 无文档保障；应加 #![warn(missing_docs)]）",
+      "fix": {
+        "stage": "manual",
+        "action": "manual",
+        "params": {}
+      }
+    },
+    {
+      "id": "r-registry",
+      "dim": "L1",
+      "category": "filesystem",
+      "status": "pass",
+      "detail": "publish 默认 crates.io，无私有 registry 需求"
+    },
+    {
+      "id": "c-fmt",
+      "dim": "L1",
+      "category": "command",
+      "status": "pass",
+      "detail": "cargo fmt --check 通过"
+    },
+    {
+      "id": "c-clippy",
+      "dim": "L1",
+      "category": "command",
+      "status": "fail",
+      "detail": "cargo clippy 有告警：error[E0308]: mismatched types",
+      "fix": {
+        "stage": "auto",
+        "action": "clippy-fix",
+        "params": {}
+      }
+    },
+    {
+      "id": "c-test",
+      "dim": "L0",
+      "category": "command",
+      "status": "fail",
+      "detail": "cargo test 失败：Compiling proc-macro-error-attr v1.0.4",
+      "fix": {
+        "stage": "manual",
+        "action": "manual",
+        "params": {}
+      }
+    },
+    {
+      "id": "c-audit",
+      "dim": "L1",
+      "category": "command",
+      "status": "fail",
+      "detail": "cargo audit 发现漏洞：error: couldn't fetch advisory database: git operation failed: failed to prepare fetch",
+      "fix": {
+        "stage": "manual",
+        "action": "manual",
+        "params": {}
+      }
+    },
+    {
+      "id": "m-doc-build",
+      "dim": "L1",
+      "category": "command",
+      "status": "fail",
+      "detail": "cargo doc 构建失败：error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`",
+      "fix": {
+        "stage": "manual",
+        "action": "manual",
+        "params": {}
+      }
+    },
+    {
+      "id": "c-publish",
+      "dim": "L0",
+      "category": "command",
+      "status": "fail",
+      "detail": "cargo publish --dry-run 失败：error: crates cannot be published to crates.io with dependencies sourced from other",
+      "fix": {
+        "stage": "manual",
+        "action": "manual",
+        "params": {}
+      }
+    },
+    {
+      "id": "d-dup",
+      "dim": "L1",
+      "category": "command",
+      "status": "fail",
+      "detail": "检测到同一依赖多版本（cargo tree --duplicates）",
+      "fix": {
+        "stage": "manual",
+        "action": "manual",
+        "params": {}
+      }
+    },
+    {
+      "id": "d-unused",
+      "dim": "L1",
+      "category": "command",
+      "status": "fail",
+      "detail": "检测到未使用依赖：Analyzing dependencies of crates in this directory...",
+      "fix": {
+        "stage": "manual",
+        "action": "manual",
+        "params": {}
+      }
+    },
+    {
+      "id": "d-deny",
+      "dim": "L2",
+      "category": "command",
+      "status": "fail",
+      "detail": "cargo-deny 检查失败：error[rejected]: failed to satisfy license requirements",
+      "fix": {
+        "stage": "manual",
+        "action": "manual",
+        "params": {}
+      }
+    },
+    {
+      "id": "d-outdated",
+      "dim": "L2",
+      "category": "command",
+      "status": "fail",
+      "detail": "存在陈旧依赖版本：error: failed to select a version for `serde_derive`.",
+      "fix": {
+        "stage": "manual",
+        "action": "manual",
+        "params": {}
+      }
+    },
+    {
+      "id": "t-coverage",
+      "dim": "L2",
+      "category": "command",
+      "status": "fail",
+      "detail": "llvm-cov 覆盖率失败：= note: expected values for `feature` are: `default`, `geterror`, `gl`, `serde`, `single_thread`, `use_wgpu`, `webgl`, `webgl_context`, `webgpu`, and `wgpu`",
+      "fix": {
+        "stage": "manual",
+        "action": "manual",
+        "params": {}
+      }
+    },
+    {
+      "id": "s-unsafe",
+      "dim": "L2",
+      "category": "command",
+      "status": "fail",
+      "detail": "cargo-geiger 审计异常：命令超时",
+      "fix": {
+        "stage": "manual",
+        "action": "manual",
+        "params": {}
+      }
+    }
+  ],
+  "manualTodos": [
+    {
+      "id": "m-categories",
+      "title": "m-categories: 缺少 categories（crates.io 预定义分类，需到 crates.io/category_slugs 挑选）",
+      "detail": "缺少 categories（crates.io 预定义分类，需到 crates.io/category_slugs 挑选）"
+    },
+    {
+      "id": "f-toolchain",
+      "title": "f-toolchain: 缺少 rust-toolchain.toml（⚠️ 创建后将强制所有协作者使用指定 toolchain，需团队确认后手动添加）",
+      "detail": "缺少 rust-toolchain.toml（⚠️ 创建后将强制所有协作者使用指定 toolchain，需团队确认后手动添加）"
+    },
+    {
+      "id": "m-missing-docs",
+      "title": "m-missing-docs: 源码未声明 missing_docs lint（公共 API 无文档保障；应加 #![warn(missing_docs)]）",
+      "detail": "源码未声明 missing_docs lint（公共 API 无文档保障；应加 #![warn(missing_docs)]）"
+    },
+    {
+      "id": "c-test",
+      "title": "c-test: cargo test 失败：Compiling proc-macro-error-attr v1.0.4",
+      "detail": "cargo test 失败：Compiling proc-macro-error-attr v1.0.4"
+    },
+    {
+      "id": "c-audit",
+      "title": "c-audit: cargo audit 发现漏洞：error: couldn't fetch advisory database: git operation failed: failed to prepare fetch",
+      "detail": "cargo audit 发现漏洞：error: couldn't fetch advisory database: git operation failed: failed to prepare fetch"
+    },
+    {
+      "id": "m-doc-build",
+      "title": "m-doc-build: cargo doc 构建失败：error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`",
+      "detail": "cargo doc 构建失败：error[E0433]: failed to resolve: use of unresolved module or unlinked crate `std`"
+    },
+    {
+      "id": "c-publish",
+      "title": "c-publish: cargo publish --dry-run 失败：error: crates cannot be published to crates.io with dependencies sourced from other",
+      "detail": "cargo publish --dry-run 失败：error: crates cannot be published to crates.io with dependencies sourced from other"
+    },
+    {
+      "id": "d-dup",
+      "title": "d-dup: 检测到同一依赖多版本（cargo tree --duplicates）",
+      "detail": "检测到同一依赖多版本（cargo tree --duplicates）"
+    },
+    {
+      "id": "d-unused",
+      "title": "d-unused: 检测到未使用依赖：Analyzing dependencies of crates in this directory...",
+      "detail": "检测到未使用依赖：Analyzing dependencies of crates in this directory..."
+    },
+    {
+      "id": "d-deny",
+      "title": "d-deny: cargo-deny 检查失败：error[rejected]: failed to satisfy license requirements",
+      "detail": "cargo-deny 检查失败：error[rejected]: failed to satisfy license requirements"
+    },
+    {
+      "id": "d-outdated",
+      "title": "d-outdated: 存在陈旧依赖版本：error: failed to select a version for `serde_derive`.",
+      "detail": "存在陈旧依赖版本：error: failed to select a version for `serde_derive`."
+    },
+    {
+      "id": "t-coverage",
+      "title": "t-coverage: llvm-cov 覆盖率失败：= note: expected values for `feature` are: `default`, `geterror`, `gl`, `serde`, `single_thread`, `use_wgpu`, `webgl`, `webgl_context`, `webgpu`, and `wgpu`",
+      "detail": "llvm-cov 覆盖率失败：= note: expected values for `feature` are: `default`, `geterror`, `gl`, `serde`, `single_thread`, `use_wgpu`, `webgl`, `webgl_context`, `webgpu`, and `wgpu`"
+    },
+    {
+      "id": "s-unsafe",
+      "title": "s-unsafe: cargo-geiger 审计异常：命令超时",
+      "detail": "cargo-geiger 审计异常：命令超时"
+    }
+  ]
+}

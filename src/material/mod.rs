@@ -1,8 +1,6 @@
-
-
 // pub mod shader;
-pub mod tools;
 pub mod blend;
+pub mod tools;
 
 // pub mod depth_and_stencil;
 // pub mod pipeline;
@@ -19,7 +17,6 @@ pub mod blend;
 // pub mod float4_block;
 // pub mod int_block;
 
-
 pub fn create_target(
     format: wgpu::TextureFormat,
     blend: Option<wgpu::BlendState>,
@@ -32,7 +29,7 @@ pub fn create_target(
     }
 }
 
-pub const FORMAT: wgpu::TextureFormat =  wgpu::TextureFormat::Rgba8Unorm;
+pub const FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8Unorm;
 
 pub fn create_default_target(format: wgpu::TextureFormat) -> wgpu::ColorTargetState {
     wgpu::ColorTargetState {

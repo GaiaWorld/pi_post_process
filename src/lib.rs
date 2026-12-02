@@ -1,12 +1,13 @@
-
-
+//! pi_postprocess
+//!
+//! pi_postprocess crate
 
 mod temprory_render_target;
 // pub mod postprocess_geometry;
-pub mod postprocess;
 pub mod effect;
 mod geometry;
 mod material;
+pub mod postprocess;
 mod renderer;
 // pub mod postprocess_pipeline;
 // pub mod postprocess_renderer;
@@ -17,12 +18,8 @@ pub mod prelude;
 mod postprocess_flags;
 
 pub const IDENTITY_MATRIX: [f32; 16] = [
-    1., 0., 0., 0.,
-    0., 1., 0., 0.,
-    0., 0., 1., 0.,
-    0., 0., 0., 1.
+    1., 0., 0., 0., 0., 1., 0., 0., 0., 0., 1., 0., 0., 0., 0., 1.,
 ];
-
 
 #[derive(Debug, Clone, Copy)]
 pub struct SimpleRenderExtendsData {

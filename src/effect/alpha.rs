@@ -6,8 +6,6 @@ pub struct Alpha {
 
 impl Default for Alpha {
     fn default() -> Self {
-        Self {
-            a: 1.0,
-        }
+        Self { a: 1.0 }
     }
 }

@@ -1,7 +1,10 @@
-
-
 use guillotiere::Rectangle;
-use pi_render::{components::view::target_alloc::{ShareTargetView, SafeAtlasAllocator, TargetDescriptor, TextureDescriptor}, renderer::texture::ETextureViewUsage};
+use pi_render::{
+    components::view::target_alloc::{
+        SafeAtlasAllocator, ShareTargetView, TargetDescriptor, TextureDescriptor,
+    },
+    renderer::texture::ETextureViewUsage,
+};
 use smallvec::SmallVec;
 
 #[derive(Clone)]
@@ -17,10 +20,7 @@ pub struct PostprocessTexture {
 }
 
 impl PostprocessTexture {
-    pub fn from_share_target(
-        view: ShareTargetView,
-        format: wgpu::TextureFormat,
-    ) -> Self {
+    pub fn from_share_target(view: ShareTargetView, format: wgpu::TextureFormat) -> Self {
         let (use_x, use_y, use_w, use_h) = get_rect_info(view.rect());
         PostprocessTexture {
             use_x,
@@ -61,7 +61,12 @@ impl PostprocessTexture {
         (self.use_x, self.use_y, self.use_w, self.use_h)
     }
     pub fn get_tilloff(&self) -> (f32, f32, f32, f32) {
-        (self.use_x as f32 / self.width as f32, self.use_y as f32 / self.height as f32, self.use_w as f32 / self.width as f32, self.use_h as f32 / self.height as f32)
+        (
+            self.use_x as f32 / self.width as f32,
+            self.use_y as f32 / self.height as f32,
+            self.use_w as f32 / self.width as f32,
+            self.use_h as f32 / self.height as f32,
+        )
     }
     pub fn get_full_size(&self) -> (u32, u32) {
         (self.width, self.height)
@@ -94,36 +99,33 @@ pub fn get_share_target_view(
     width: u32,
     height: u32,
     format: wgpu::TextureFormat,
-    temp_rendertarget_list: &Vec<ShareTargetView>
+    temp_rendertarget_list: &Vec<ShareTargetView>,
 ) -> ShareTargetView {
-
     // println!("get_share_target_view, f = {:?}", format);
 
     let srt = atlas_allocator.allocate_not_hold(
         width,
         height,
         atlas_allocator.get_or_create_type(TargetDescriptor {
-            colors_descriptor: SmallVec::from_slice(
-                &[
-                    TextureDescriptor {
-                        mip_level_count: 1,
-                        sample_count: 1,
-                        dimension: wgpu::TextureDimension::D2,
-                        format: format,
-                        usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST | wgpu::TextureUsages::RENDER_ATTACHMENT,
-                        base_mip_level: 0,
-                        base_array_layer: 0,
-                        array_layer_count: None,
-                        view_dimension: None,
-                    }
-                ]
-            ),
-			depth_descriptor: None,
+            colors_descriptor: SmallVec::from_slice(&[TextureDescriptor {
+                mip_level_count: 1,
+                sample_count: 1,
+                dimension: wgpu::TextureDimension::D2,
+                format: format,
+                usage: wgpu::TextureUsages::TEXTURE_BINDING
+                    | wgpu::TextureUsages::COPY_DST
+                    | wgpu::TextureUsages::RENDER_ATTACHMENT,
+                base_mip_level: 0,
+                base_array_layer: 0,
+                array_layer_count: None,
+                view_dimension: None,
+            }]),
+            depth_descriptor: None,
             need_depth: false,
             default_width: width,
             default_height: height,
         }),
-        temp_rendertarget_list.iter()
+        temp_rendertarget_list.iter(),
     );
 
     srt

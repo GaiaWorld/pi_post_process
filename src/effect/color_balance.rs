@@ -20,9 +20,7 @@ impl Default for ColorBalance {
 }
 
 impl ColorBalance {
-    pub fn is_enabled(
-        &self
-    ) -> bool {
+    pub fn is_enabled(&self) -> bool {
         self.r != 255 || self.g != 255 || self.b != 255
     }
     /// F32x4

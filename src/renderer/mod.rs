@@ -1,4 +1,3 @@
-
 // pub mod blur_dual
 // pub mod blur_direct;
 // pub mod blur_radial;
@@ -9,6 +8,6 @@ pub mod bloom_dual;
 // pub mod filter_brightness;
 // pub mod filter_sobel;
 // pub mod radial_wave;
-pub mod horizon_glitch;
 pub mod blur_gauss;
+pub mod horizon_glitch;
 // pub mod renderer;

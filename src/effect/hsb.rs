@@ -19,11 +19,8 @@ impl Default for HSB {
     }
 }
 
-
 impl HSB {
-    pub fn is_enabled(
-        &self
-    ) -> bool {
+    pub fn is_enabled(&self) -> bool {
         !(self.hue == 0 && self.saturate == 0 && self.brightness == 0)
     }
     ///

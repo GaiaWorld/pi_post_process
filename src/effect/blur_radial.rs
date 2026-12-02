@@ -21,10 +21,10 @@ pub struct BlurRadial {
 }
 
 impl BlurRadial {
-    pub fn is_enabled(
-        &self
-    ) -> bool {
-        self.radius > 0 && self.iteration > 0 && ((self.start - self.center_x).abs() < 3. && (self.start - self.center_y).abs() < 3.)
+    pub fn is_enabled(&self) -> bool {
+        self.radius > 0
+            && self.iteration > 0
+            && ((self.start - self.center_x).abs() < 3. && (self.start - self.center_y).abs() < 3.)
     }
 }
 pub struct BlurRadialRenderer {
@@ -33,15 +33,20 @@ pub struct BlurRadialRenderer {
 }
 impl BlurRadialRenderer {
     pub fn new(param: &BlurRadial, resource: &SingleImageEffectResource) -> Self {
-        Self { param: param.clone(), uniform: resource.uniform_buffer() }
+        Self {
+            param: param.clone(),
+            uniform: resource.uniform_buffer(),
+        }
     }
 }
 impl super::TEffectForBuffer for BlurRadialRenderer {
-    fn buffer(&self, 
+    fn buffer(
+        &self,
         _: u64,
         geo_matrix: &[f32],
         tex_matrix: (f32, f32, f32, f32),
-        alpha: f32, depth: f32,
+        alpha: f32,
+        depth: f32,
         _device: &pi_render::rhi::device::RenderDevice,
         queue: &pi_render::rhi::RenderQueue,
         _: (u32, u32),
@@ -49,10 +54,8 @@ impl super::TEffectForBuffer for BlurRadialRenderer {
         src_premultiplied: bool,
         dst_premultiply: bool,
     ) -> &pi_render::rhi::buffer::Buffer {
-        let mut temp = vec![
-
-        ];
-        geo_matrix.iter().for_each(|v| { temp.push(*v) });
+        let mut temp = vec![];
+        geo_matrix.iter().for_each(|v| temp.push(*v));
         temp.push(tex_matrix.0);
         temp.push(tex_matrix.1);
         temp.push(tex_matrix.2);
@@ -68,8 +71,16 @@ impl super::TEffectForBuffer for BlurRadialRenderer {
         temp.push(depth);
         temp.push(alpha);
 
-        if src_premultiplied { temp.push(1.); } else { temp.push(0.); }
-        if dst_premultiply { temp.push(1.); } else { temp.push(0.); }
+        if src_premultiplied {
+            temp.push(1.);
+        } else {
+            temp.push(0.);
+        }
+        if dst_premultiply {
+            temp.push(1.);
+        } else {
+            temp.push(0.);
+        }
         temp.push(0.);
         temp.push(0.);
 

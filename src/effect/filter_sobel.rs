@@ -37,15 +37,20 @@ pub struct FilterSobelRenderer {
 }
 impl FilterSobelRenderer {
     pub fn new(param: &FilterSobel, resource: &SingleImageEffectResource) -> Self {
-        Self { param: param.clone(), uniform: resource.uniform_buffer() }
+        Self {
+            param: param.clone(),
+            uniform: resource.uniform_buffer(),
+        }
     }
 }
 impl super::TEffectForBuffer for FilterSobelRenderer {
-    fn buffer(&self, 
+    fn buffer(
+        &self,
         _: u64,
         geo_matrix: &[f32],
         tex_matrix: (f32, f32, f32, f32),
-        alpha: f32, depth: f32,
+        alpha: f32,
+        depth: f32,
         _device: &pi_render::rhi::device::RenderDevice,
         queue: &pi_render::rhi::RenderQueue,
         _: (u32, u32),
@@ -53,10 +58,8 @@ impl super::TEffectForBuffer for FilterSobelRenderer {
         src_premultiplied: bool,
         dst_premultiply: bool,
     ) -> &pi_render::rhi::buffer::Buffer {
-        let mut temp = vec![
-
-        ];
-        geo_matrix.iter().for_each(|v| { temp.push(*v) });
+        let mut temp = vec![];
+        geo_matrix.iter().for_each(|v| temp.push(*v));
         temp.push(tex_matrix.0);
         temp.push(tex_matrix.1);
         temp.push(tex_matrix.2);
@@ -78,8 +81,16 @@ impl super::TEffectForBuffer for FilterSobelRenderer {
         temp.push(depth);
 
         temp.push(alpha);
-        if src_premultiplied { temp.push(1.); } else { temp.push(0.); }
-        if dst_premultiply { temp.push(1.); } else { temp.push(0.); }
+        if src_premultiplied {
+            temp.push(1.);
+        } else {
+            temp.push(0.);
+        }
+        if dst_premultiply {
+            temp.push(1.);
+        } else {
+            temp.push(0.);
+        }
         temp.push(0.);
 
         queue.write_buffer(self.uniform.buffer(), 0, bytemuck::cast_slice(&temp));
